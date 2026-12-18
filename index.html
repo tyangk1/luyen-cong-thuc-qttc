@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf0f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1328" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Công thức QTTC">
+<title>Luyện Công Thức QTTC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one centered study column; the question card is the only raised object, everything else sits flat on the paper ground. */
+:root{
+  --bg:#edf0f6; --surface:#ffffff; --ink:#172040; --muted:#5b6585; --line:#d5dbea;
+  --brand:#2b3c93; --brand-soft:#e2e7f8; --on-brand:#ffffff;
+  --accent:#c97c00; --accent-soft:#fbefd3;
+  --good:#11805e; --good-soft:#daf2e8; --bad:#c13a30; --bad-soft:#f9e0dc;
+  --shadow:0 1px 2px rgba(23,32,64,.06),0 8px 24px rgba(23,32,64,.08);
+  --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1328; --surface:#191f3d; --ink:#e6e9f6; --muted:#9ba4c6; --line:#2c3461;
+  --brand:#9fb1ff; --brand-soft:#242c58; --on-brand:#0f1328;
+  --accent:#f3b444; --accent-soft:#3a2e12;
+  --good:#4fd2a1; --good-soft:#12392d; --bad:#ff8378; --bad-soft:#42201d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1328; --surface:#191f3d; --ink:#e6e9f6; --muted:#9ba4c6; --line:#2c3461;
+  --brand:#9fb1ff; --brand-soft:#242c58; --on-brand:#0f1328;
+  --accent:#f3b444; --accent-soft:#3a2e12;
+  --good:#4fd2a1; --good-soft:#12392d; --bad:#ff8378; --bad-soft:#42201d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:18px;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:baseline;gap:8px}
+.brand small{font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.06em}
+.tabs{display:flex;gap:4px;background:var(--brand-soft);padding:3px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* home */
+.hero{padding-block:28px 18px;display:grid;gap:10px}
+.hero h1{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted)}
+.stats b{color:var(--ink);font-family:var(--f-mono);font-weight:700}
+.block{display:grid;gap:10px;padding-block:14px;border-top:1px solid var(--line)}
+.block-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.link{border:0;background:none;color:var(--brand);font-weight:600;font-size:13px;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.chip{display:grid;gap:6px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.3}
+.chip .ct{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.chip .ct span:last-child{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-weight:500}
+.chip .bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.chip .bar i{display:block;height:100%;background:var(--good);width:0}
+.chip[aria-pressed="false"]{opacity:.45;background:transparent;border-style:dashed}
+.chip[aria-pressed="true"]{border-color:var(--brand)}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.pill[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--ink)}
+.pill[aria-pressed="false"]{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content}
+.seg button{border:0;background:var(--surface);padding:7px 16px;font-weight:700;font-family:var(--f-mono)}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-block:18px 4px}
+.btn{border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:16px;background:var(--brand);color:var(--on-brand);transition:transform .08s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{padding:9px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:12.5px;color:var(--muted)}
+kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface)}
+
+/* play */
+.hud{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding-block:16px 12px}
+.hud .q{font-family:var(--f-mono);font-weight:700;font-size:13px;color:var(--muted)}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.score{font-family:var(--f-display);font-weight:800;font-size:22px}
+.combo{font-family:var(--f-mono);font-weight:700;font-size:12px;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);min-width:64px;text-align:center}
+.combo.off{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.combo.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.25)}}
+.quit{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px;border-top:4px solid var(--brand)}
+.card.ok{border-top-color:var(--good)}
+.card.no{border-top-color:var(--bad)}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mode{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.tag{font-family:var(--f-mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.prompt{font-size:17px;font-weight:500;margin:0}
+.prompt strong{font-weight:700;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.fx{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:6px;font-size:17px}
+.stage{background:var(--bg);border-radius:12px;padding:16px;text-align:center;min-width:0}
+.fx mjx-container{margin:0!important}
+.blank{color:var(--accent)}
+.ok{color:var(--good)} .bad{color:var(--bad)}
+.filled{color:var(--brand)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-width:0;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .k{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;width:24px;height:24px;display:grid;place-items:center}
+.opt .fx{padding:0;font-size:16px}
+.opt.text{font-weight:600}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.grid2{grid-template-columns:1fr 1fr}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{grid-template-columns:1fr;text-align:center;font-size:17px;font-weight:700;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inp{flex:1 1 220px;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tok{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;min-height:44px;display:flex;align-items:center}
+.tok .fx{padding:0;font-size:15px}
+.tok:disabled{opacity:.25}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 12px}
+.match .col{display:grid;gap:8px;align-content:start;min-width:0}
+.match .opt{grid-template-columns:1fr;min-height:56px}
+.match .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.match .opt.done{border-color:var(--good);background:var(--good-soft);opacity:.75}
+.match .opt.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.flip{display:grid;gap:12px;justify-items:center;text-align:center;padding:10px}
+.fb{display:grid;gap:10px;border-radius:12px;padding:14px 16px;background:var(--bg)}
+.fb .v{font-family:var(--f-display);font-weight:800;font-size:20px}
+.fb.ok .v{color:var(--good)} .fb.no .v{color:var(--bad)}
+.fb .note{color:var(--muted);font-size:14px;margin:0}
+.fb .yours{font-size:13.5px;margin:0}
+.fb .fx{text-align:left}
+
+/* end */
+.result{padding-block:28px 10px;display:grid;gap:14px}
+.result h1{font-size:clamp(28px,5vw,38px);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.kpi b{display:block;font-family:var(--f-display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.miss{display:grid;gap:10px}
+.mi{border-left:3px solid var(--bad);background:var(--surface);border-radius:0 10px 10px 0;padding:10px 14px;display:grid;gap:4px;min-width:0}
+.mi h3{font-family:var(--f-body);font-size:14px;font-weight:700}
+.mi p{margin:0;color:var(--muted);font-size:13px}
+
+/* book */
+.bookh{padding-block:22px 10px;display:grid;gap:10px}
+.bookh h1{font-size:30px;font-weight:800}
+.search{width:100%}
+.chap{padding-block:12px;display:grid;gap:6px}
+.chap h2{font-size:18px;font-weight:800;padding-block:8px 4px;border-bottom:2px solid var(--ink)}
+.chap h2 span{font-family:var(--f-mono);color:var(--accent);font-size:14px;margin-right:8px}
+.fi{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 16px;padding-block:10px;border-bottom:1px solid var(--line);align-items:start}
+.fi .n{font-weight:600;font-size:14px}
+.fi .n small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.fi .fx{padding:0;font-size:15px}
+.empty{color:var(--muted);padding-block:20px}
+
+@media (max-width:560px){
+  .hud{grid-template-columns:auto 1fr auto auto;gap:10px}
+  .hud .quit{grid-column:1/-1;justify-self:end;margin-top:-6px}
+  .score{font-size:19px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .fi{grid-template-columns:1fr}
+  .match{grid-template-columns:1fr}
+  .card{padding:16px}
+  .stage{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ BẢN ĐIỆN THOẠI ============
+   Lớp CSS bổ sung: chỉ chỉnh cách hiển thị, không đổi nội dung hay cách chơi. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,.inp{touch-action:manipulation}
+.top{top:0;padding-top:env(safe-area-inset-top,0px)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.wrap{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.fx{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.quit{padding:8px 0}
+/* màn hình cảm ứng: không để viền "hover" dính lại sau khi chạm */
+@media (hover:none){.opt:not(.sel):hover:not(:disabled){border-color:var(--line)}}
+
+@media (max-width:560px){
+  /* thanh trên gọn một dòng */
+  .top .wrap{flex-wrap:nowrap;gap:10px;padding-block:8px}
+  .brand{flex-direction:column;align-items:flex-start;gap:1px;font-size:clamp(14.5px,4.4vw,16px);line-height:1.15;min-width:0}
+  .brand small{font-size:10px}
+  .tabs{flex:none}
+  .tabs button{padding:8px 10px;font-size:13px;min-height:38px;white-space:nowrap}
+
+  /* trang chủ */
+  .hero{padding-block:20px 14px;gap:8px}
+  .hero h1{font-size:clamp(26px,8vw,34px)}
+  .hero p{font-size:14.5px}
+  .stats{gap:4px 14px}
+  .presets{margin-left:-6px;width:100%;gap:2px 8px}
+  .link{padding:8px 6px;font-size:13.5px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chip{padding:9px 10px;font-size:12.5px;gap:8px;align-content:space-between}
+  .chip .ct{align-items:flex-start}
+  .pill{padding:9px 14px;min-height:40px}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:11px 0}
+  .actions{flex-direction:column;align-items:stretch;gap:8px}
+
+  /* màn chơi */
+  .hud{padding-block:12px 8px}
+  .card{padding:14px;gap:12px;border-radius:14px}
+  .prompt{font-size:16px}
+  .stage{padding:12px 10px}
+  .fx{font-size:16px}
+  .opt{padding:10px;gap:8px;min-height:50px;grid-template-columns:24px minmax(0,1fr)}
+  .opt .k{width:22px;height:22px}
+  .opt .fx{font-size:15px}
+  .tf .opt{padding:16px 10px}
+  .match .opt{min-height:50px;padding:10px 12px}
+  .row .btn{flex:1 1 auto}
+  .inp{flex-basis:100%}
+  .bank{gap:6px}
+  .tok{min-height:46px;padding:6px 12px}
+  .fb{padding:12px 14px}
+  /* nút "Câu tiếp theo" bám đáy màn hình khi phần giải thích dài */
+  .fb .row{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2;background:var(--bg);border-radius:12px;padding-block:6px;margin-block:-6px}
+  /* công thức dài: thu nhỏ vừa khung thay vì phải cuộn ngang */
+  .fx svg{max-width:100%;height:auto}
+  .fx mjx-assistive-mml{max-width:100%!important}
+
+  /* kết quả */
+  .result{padding-block:20px 8px}
+  .result .actions{padding-top:8px}
+  .kpi{padding:10px 12px}
+  .kpi b{font-size:22px}
+  .mi{padding:10px 12px}
+
+  /* sổ công thức */
+  .bookh{padding-block:18px 8px}
+  .bookh h1{font-size:26px}
+  .chap h2{font-size:17px}
+}
+@media (max-width:350px){
+  .brand{font-size:15px}
+  .tabs button{padding:8px 8px;font-size:13px}
+  .chips{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Luyện công thức <small>QTTC · UEH</small></div>
+    <nav class="tabs" role="tablist">
+      <button id="tab-play" role="tab" aria-selected="true">Luyện tập</button>
+      <button id="tab-book" role="tab" aria-selected="false">Sổ công thức</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <h1>Thi không mang tài liệu? <em>Nhớ hết</em> từ bây giờ.</h1>
+      <p>Mỗi lượt là một bộ câu hỏi xáo trộn từ toàn bộ công thức, với 8 kiểu chơi khác nhau. Câu nào bạn sai sẽ quay lại sớm hơn ở lượt sau.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-h">
+        <span class="label">Chương</span>
+        <div class="presets">
+          <button class="link" data-preset="all">Tất cả</button>
+          <button class="link" data-preset="final">Cuối kỳ (C13–28)</button>
+          <button class="link" data-preset="mid">Giữa kỳ (C2–5)</button>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="block">
+      <span class="label">Kiểu câu hỏi</span>
+      <div class="modes" id="modes"></div>
+    </div>
+
+    <div class="block">
+      <span class="label">Số câu mỗi lượt</span>
+      <div class="seg" id="count">
+        <button data-n="10">10</button><button data-n="20">20</button><button data-n="30">30</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="start">Bắt đầu lượt mới</button>
+      <button class="btn ghost" id="weak">Ôn công thức hay sai</button>
+    </div>
+    <p class="hint" id="poolInfo"></p>
+    <p class="hint">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>Enter</kbd> sang câu tiếp.</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" hidden>
+    <div class="hud">
+      <span class="q num" id="qnum">1/20</span>
+      <div class="prog"><i id="progbar"></i></div>
+      <span class="combo off" id="combo">Chuỗi 0</span>
+      <span class="score num" id="score">0</span>
+      <button class="quit" id="quit">Dừng lượt</button>
+    </div>
+    <article class="card" id="card"></article>
+  </section>
+
+  <!-- END -->
+  <section id="end" hidden></section>
+
+  <!-- BOOK -->
+  <section id="book" hidden>
+    <div class="bookh">
+      <h1>Sổ công thức</h1>
+      <input class="inp search" id="search" type="search" placeholder="Tìm theo tên, ví dụ: ROE, EOQ, niên kim…" autocomplete="off">
+    </div>
+    <div id="bookList"></div>
+  </section>
+</main>
+
+<script>
+window.MathJax = {
+  tex: { macros: { T: ['\\text{#1}', 1] } },
+  svg: { fontCache: 'global', mtextInheritFont: true },
+  startup: {
+    typeset: false,
+    ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(flushMath); }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+<script>
+/* ============ DỮ LIỆU CÔNG THỨC ============
+   add(chương, tên, vế trái | null, vế phải, tuỳ chọn)
+   ⟦…⟧ = phần có thể bị đục lỗ.  a: đáp án nhiễu hay nhầm.  sw: cặp phần đổi chỗ thành sai.
+   cm: nhóm phần hoán vị được (phép cộng/nhân).  ord:false = không dùng kiểu lắp ráp. */
+const R = String.raw;
+const CHAPTERS = [
+  ['2','C2','BCTC & dòng tiền'], ['3','C3','Phân tích BCTC'], ['4','C4','Dòng tiền chiết khấu'],
+  ['5','C5','NPV & quy tắc đầu tư'], ['13','C13','Đòn bẩy DOL·DFL·DTL'], ['15','C15','Tài trợ dài hạn'],
+  ['16','C16–17','Cấu trúc vốn'], ['19','C19','Cổ tức & chi trả'], ['26','C26','Tài chính ngắn hạn'],
+  ['27','C27','Quản trị tiền mặt'], ['28','C28','Tín dụng & tồn kho'], ['29','C29','Sáp nhập & mua lại']
+];
+const F = [];
+function add(c, n, L, t, o = {}) {
+  F.push({ c, n, L, t, e: o.e || '', a: o.a || [], sw: o.sw === 1 ? [[0, 1]] : (o.sw || []), w: o.w || [], cm: o.cm || [], ord: o.ord !== false });
+}
+
+/* ---- Chương 2 ---- */
+add('2','Đẳng thức dòng tiền','CF(A)',R`⟦CF(B)⟧ + ⟦CF(S)⟧`,{e:'Dòng tiền từ tài sản = dòng tiền cho chủ nợ + dòng tiền cho cổ đông. Biết 2 trong 3 thì suy ra cái còn lại.',a:[R`OCF`,R`NCS`,R`\Delta\T{VLC}`],cm:[[0,1]]});
+add('2','Dòng tiền từ tài sản (CFA / FCF)','CF(A)',R`⟦OCF⟧ - ⟦NCS⟧ - ⟦\Delta\T{VLC}⟧`,{e:'Còn gọi là dòng tiền tự do (FCF).',a:[R`\T{EBIT}`,R`\T{K.H}`,R`CF(B)`],cm:[[1,2]]});
+add('2','Dòng tiền hoạt động (OCF)','OCF',R`⟦\T{EBIT}⟧ + ⟦\T{K.H}⟧ - ⟦\T{Thuế}⟧`,{e:'Thuế = thuế thực nộp trên báo cáo thu nhập.',a:[R`\T{EBT}`,R`\T{Lãi vay}`,R`\T{LNR}`],cm:[[0,1]]});
+add('2','Chi tiêu TSCĐ ròng (NCS)','NCS',R`⟦\T{TSCĐ ròng}_t⟧ - ⟦\T{TSCĐ ròng}_{t-1}⟧ ⟦+ \T{K.H}⟧`,{e:'= Mua TSCĐ − bán TSCĐ.',a:[R`- \T{K.H}`,R`+ \T{Thuế}`],sw:[[0,1]]});
+add('2','Vốn luân chuyển ròng',R`\T{VLC}`,R`⟦\T{TSNH}⟧ - ⟦\T{NNH}⟧`,{a:[R`\T{NDH}`,R`\T{TSCĐ}`,R`\T{HTK}`],sw:1});
+add('2','Thay đổi vốn luân chuyển ròng',R`\Delta\T{VLC}`,R`⟦\T{VLC}_t⟧ - ⟦\T{VLC}_{t-1}⟧`,{a:[R`\T{TSNH}_t`,R`\T{NNH}_t`],sw:1});
+add('2','Dòng tiền cho chủ nợ (CFB)','CF(B)',R`⟦\T{Lãi vay}⟧ - ⟦(\T{NDH}_t - \T{NDH}_{t-1})⟧`,{e:'Phần trong ngoặc là vay ròng mới. Vay thêm làm CFB giảm, trả nợ gốc làm CFB tăng.',a:[R`(\T{NDH}_{t-1} - \T{NDH}_t)`,R`\T{Cổ tức}`,R`\T{Thuế}`]});
+add('2','Dòng tiền cho cổ đông (CFS)','CF(S)',R`⟦\T{Cổ tức}⟧ - ⟦\T{Phát hành CP ròng}⟧`,{e:'Mua lại cổ phần = phát hành âm, làm CFS tăng.',a:[R`\T{Lãi vay}`,R`\T{LN giữ lại}`,R`\T{Vay ròng mới}`]});
+add('2','Lợi nhuận trước thuế (EBT)',R`\T{EBT}`,R`⟦\T{EBIT}⟧ - ⟦I⟧`,{e:'I = lãi vay.',a:[R`\T{K.H}`,R`\T{Thuế}`,R`\T{EBITDA}`]});
+add('2','Thuế thu nhập doanh nghiệp',R`\T{Thuế}`,R`⟦\T{EBT}⟧ \times ⟦T⟧`,{e:'EBT âm thì thuế = 0.',a:[R`\T{EBIT}`,R`\T{DT}`,R`(1-T)`],cm:[[0,1]]});
+add('2','Thu nhập mỗi cổ phần (EPS)',R`\T{EPS}`,R`\frac{⟦\T{LNR}⟧}{⟦\T{Số CP}⟧}`,{a:[R`\T{EBIT}`,R`\T{VCSH}`,R`\T{Cổ tức}`],sw:1});
+add('2','Lợi nhuận giữ lại',R`\T{LN giữ lại}`,R`⟦\T{LNR}⟧ - ⟦\T{Cổ tức}⟧`,{a:[R`\T{EBIT}`,R`\T{Lãi vay}`,R`\T{Thuế}`]});
+add('2','Thuế suất bình quân',R`T_{\T{bq}}`,R`\frac{⟦\T{Thuế}⟧}{⟦\T{TNCT}⟧}`,{e:'TNCT = thu nhập chịu thuế. Thuế suất biên = thuế suất của bậc chứa đồng thu nhập cuối cùng.',a:[R`\T{DT}`,R`\T{LNR}`],sw:1});
+add('2','Giá trị thị trường VCSH',R`\T{VCSH}_{\T{TT}}`,R`\max\left(⟦\T{TS}_{\T{TT}} - \T{Nợ}⟧;\ ⟦0⟧\right)`,{e:'Cổ đông chịu trách nhiệm hữu hạn nên VCSH thị trường không âm.',a:[R`\T{Nợ} - \T{TS}_{\T{TT}}`,R`\T{TS}_{\T{TT}}`]});
+add('2','Thay đổi tiền (lưu chuyển tiền tệ)',R`\Delta\T{Tiền}`,R`⟦CF_{\T{HĐKD}}⟧ + ⟦CF_{\T{đầu tư}}⟧ + ⟦CF_{\T{tài chính}}⟧`,{e:'CF HĐKD (kế toán) = LNR + K.H ± thay đổi TSNH/NNH.',a:[R`CF(S)`,R`OCF`],cm:[[0,1,2]]});
+
+/* ---- Chương 3 ---- */
+add('3','Tỷ số thanh toán hiện hành',R`\T{TT hiện hành}`,R`\frac{⟦\T{TSNH}⟧}{⟦\T{NNH}⟧}`,{a:[R`\T{TS}`,R`\T{NDH}`,R`\T{HTK}`],sw:1});
+add('3','Tỷ số thanh toán nhanh',R`\T{TT nhanh}`,R`\frac{⟦\T{TSNH}⟧ - ⟦\T{HTK}⟧}{⟦\T{NNH}⟧}`,{a:[R`\T{PT}`,R`\T{TM}`,R`\T{TS}`],sw:[[0,2]]});
+add('3','Tỷ số tiền mặt',R`\T{TT tiền mặt}`,R`\frac{⟦\T{TM}⟧}{⟦\T{NNH}⟧}`,{a:[R`\T{TSNH}`,R`\T{TS}`],sw:1});
+add('3','Tỷ số nợ',R`\T{Tỷ số nợ}`,R`\frac{⟦\T{TS} - \T{VCSH}⟧}{⟦\T{TS}⟧}`,{e:'= Tổng nợ / Tổng tài sản.',a:[R`\T{VCSH}`,R`\T{TS} - \T{NNH}`],sw:1});
+add('3','Tỷ số nợ trên vốn chủ (D/E)',R`D/E`,R`\frac{⟦\T{Tổng nợ}⟧}{⟦\T{VCSH}⟧}`,{a:[R`\T{TS}`,R`\T{NDH}`],sw:1});
+add('3','Bội số vốn chủ sở hữu (EM)',R`\T{EM}`,R`\frac{⟦\T{TS}⟧}{⟦\T{VCSH}⟧} = 1 + ⟦D/E⟧ = \frac{1}{⟦1 - \T{Tỷ số nợ}⟧}`,{a:[R`E/D`,R`1 + \T{Tỷ số nợ}`,R`\T{Tổng nợ}`],sw:[[0,1]]});
+add('3','Tỷ số nợ dài hạn',R`\T{Ts nợ DH}`,R`\frac{⟦\T{NDH}⟧}{⟦\T{NDH} + \T{VCSH}⟧}`,{e:'Không tính nợ ngắn hạn.',a:[R`\T{TS}`,R`\T{NNH}`,R`\T{VCSH}`]});
+add('3','Khả năng thanh toán lãi vay (TIE)',R`\T{TIE}`,R`\frac{⟦\T{EBIT}⟧}{⟦\T{Lãi vay}⟧}`,{a:[R`\T{EBITDA}`,R`\T{LNR}`,R`\T{EBT}`],sw:1});
+add('3','Tỷ số đảm bảo tiền mặt',R`\T{Đảm bảo TM}`,R`\frac{⟦\T{EBITDA}⟧}{⟦\T{Lãi vay}⟧}`,{a:[R`\T{EBIT}`,R`\T{NNH}`],sw:1});
+add('3','EBITDA',R`\T{EBITDA}`,R`⟦\T{EBIT}⟧ + ⟦\T{K.H}⟧`,{a:[R`\T{EBT}`,R`\T{Lãi vay}`,R`\T{Thuế}`],cm:[[0,1]]});
+add('3','Vòng quay hàng tồn kho',R`\T{Vq HTK}`,R`\frac{⟦\T{GVHB}⟧}{⟦\T{HTK}⟧}`,{e:'Dùng GIÁ VỐN hàng bán, không dùng doanh thu.',a:[R`\T{DT}`,R`\T{TS}`],sw:1});
+add('3','Số ngày tồn kho bình quân',R`\T{Số ngày tồn kho}`,R`\frac{⟦365⟧}{⟦\T{Vq HTK}⟧}`,{a:[R`\T{Vq PT}`,R`12`],sw:1});
+add('3','Vòng quay khoản phải thu',R`\T{Vq PT}`,R`\frac{⟦\T{DT bán chịu}⟧}{⟦\T{PT}⟧}`,{e:'Đề cho % doanh thu bán chịu thì chỉ lấy phần đó.',a:[R`\T{GVHB}`,R`\T{HTK}`],sw:1});
+add('3','Kỳ thu tiền bình quân (ACP)',R`\T{ACP}`,R`\frac{⟦365⟧}{⟦\T{Vq PT}⟧}`,{a:[R`\T{Vq HTK}`,R`90`],sw:1});
+add('3','Vòng quay tổng tài sản',R`\T{Vq TS}`,R`\frac{⟦\T{DT}⟧}{⟦\T{TS}⟧}`,{a:[R`\T{LNR}`,R`\T{VCSH}`],sw:1});
+add('3','Vòng quay TSCĐ',R`\T{Vq TSCĐ}`,R`\frac{⟦\T{DT}⟧}{⟦\T{TSCĐ ròng}⟧}`,{a:[R`\T{GVHB}`,R`\T{TS}`],sw:1});
+add('3','Biên lợi nhuận',R`\T{Biên LN}`,R`\frac{⟦\T{LNR}⟧}{⟦\T{DT}⟧}`,{a:[R`\T{EBIT}`,R`\T{TS}`],sw:1});
+add('3','ROA',R`\T{ROA}`,R`\frac{⟦\T{LNR}⟧}{⟦\T{TS}⟧}`,{e:'Tỷ suất sinh lợi trên tổng tài sản.',a:[R`\T{VCSH}`,R`\T{DT}`,R`\T{EBIT}`],sw:1});
+add('3','ROE',R`\T{ROE}`,R`\frac{⟦\T{LNR}⟧}{⟦\T{VCSH}⟧}`,{e:'Tỷ suất sinh lợi trên vốn chủ sở hữu.',a:[R`\T{TS}`,R`\T{EBIT}`,R`\T{DT}`],sw:1});
+add('3','DuPont 3 nhân tố',R`\T{ROE}`,R`⟦\frac{\T{LNR}}{\T{DT}}⟧ \times ⟦\frac{\T{DT}}{\T{TS}}⟧ \times ⟦\frac{\T{TS}}{\T{VCSH}}⟧`,{e:'Biên lợi nhuận × vòng quay tài sản × bội số vốn chủ.',a:[R`\frac{\T{VCSH}}{\T{TS}}`,R`\frac{\T{TS}}{\T{DT}}`,R`\frac{\T{EBIT}}{\T{DT}}`],cm:[[0,1,2]]});
+add('3','ROE theo ROA và đòn bẩy',R`\T{ROE}`,R`⟦\T{ROA}⟧ \times (1 + ⟦D/E⟧)`,{a:[R`E/D`,R`\T{Tỷ số nợ}`,R`\T{Biên LN}`]});
+add('3','DuPont 5 nhân tố',R`\T{ROE}`,R`⟦\frac{\T{LNR}}{\T{EBT}}⟧ \times ⟦\frac{\T{EBT}}{\T{EBIT}}⟧ \times ⟦\frac{\T{EBIT}}{\T{DT}}⟧ \times \frac{\T{DT}}{\T{TS}} \times \frac{\T{TS}}{\T{VCSH}}`,{e:'Gánh nặng thuế × gánh nặng lãi vay × biên LN hoạt động × vòng quay TS × bội số VCSH.',a:[R`\frac{\T{EBIT}}{\T{EBT}}`,R`\frac{\T{EBT}}{\T{LNR}}`,R`\frac{\T{DT}}{\T{EBIT}}`],cm:[[0,1,2]]});
+add('3','Hệ số P/E',R`P/E`,R`\frac{⟦\T{Giá}⟧}{⟦\T{EPS}⟧}`,{a:[R`\T{DPS}`,R`\T{GT sổ sách 1 CP}`],sw:1});
+add('3','Hệ số M/B',R`M/B`,R`\frac{⟦\T{Giá}⟧}{⟦\T{VCSH} / \T{Số CP}⟧}`,{e:'Mẫu số là giá trị sổ sách 1 cổ phần.',a:[R`\T{EPS}`,R`\T{TS} / \T{Số CP}`],sw:1});
+add('3','Giá trị doanh nghiệp (EV)',R`\T{EV}`,R`⟦\T{Vốn hóa}⟧ + ⟦\T{Nợ vay có lãi}⟧ - ⟦\T{TM}⟧`,{e:'Nợ vay = vay ngắn hạn + nợ dài hạn (không tính phải trả người bán).',a:[R`\T{Phải trả người bán}`,R`\T{VCSH sổ sách}`],cm:[[0,1]]});
+add('3','Bội số EV / EBITDA',R`\T{Bội số EV}`,R`\frac{⟦\T{EV}⟧}{⟦\T{EBITDA}⟧}`,{a:[R`\T{EBIT}`,R`\T{Vốn hóa}`],sw:1});
+add('3','Tỷ lệ lợi nhuận giữ lại (b)','b',R`⟦1⟧ - ⟦\frac{\T{Cổ tức}}{\T{LNR}}⟧`,{e:'= LN giữ lại thêm / LNR.',a:[R`\frac{\T{LNR}}{\T{Cổ tức}}`,R`\T{ROE}`]});
+add('3','Tăng trưởng nội tại (IGR)',R`\T{IGR}`,R`\frac{⟦\T{ROA}⟧ \times b}{1 - ⟦\T{ROA}⟧ \times b}`,{e:'Tăng trưởng tối đa khi không vay thêm, không phát hành CP.',a:[R`\T{ROE}`,R`(1-b)`],ord:false});
+add('3','Tăng trưởng bền vững (SGR)',R`\T{SGR}`,R`\frac{⟦\T{ROE}⟧ \times b}{1 - ⟦\T{ROE}⟧ \times b}`,{e:'Giữ nguyên D/E, không phát hành CP.',a:[R`\T{ROA}`,R`(1-b)`],ord:false});
+add('3','Nhu cầu vốn bên ngoài (EFN)',R`\T{EFN}`,R`⟦\frac{\T{TS}}{\T{DT}}⟧ \Delta\T{DT} - ⟦\frac{\T{Nợ tự phát}}{\T{DT}}⟧ \Delta\T{DT} - ⟦\T{Biên LN}⟧ \times ⟦\T{DT}_{\T{mới}}⟧ \times ⟦b⟧`,{e:'Nợ tự phát: khoản tăng theo DT (phải trả người bán). DT mới = DT + ΔDT.',a:[R`\frac{\T{DT}}{\T{TS}}`,R`(1-b)`,R`\T{DT}_{\T{cũ}}`]});
+add('3','Doanh thu tối đa theo công suất',R`\T{DT}_{\T{max}}`,R`\frac{⟦\T{DT hiện tại}⟧}{⟦\T{Tỷ lệ công suất}⟧}`,{e:'TSCĐ cần = (TSCĐ / DT tối đa) × DT dự kiến.',a:[R`\T{TSCĐ}`,R`1 - \T{Tỷ lệ công suất}`],sw:1});
+
+/* ---- Chương 4 ---- */
+add('4','Giá trị tương lai một khoản tiền',R`FV_n`,R`⟦PV⟧ \times (1 + ⟦r⟧)^{⟦n⟧}`,{a:[R`-n`,R`g`,R`1/n`]});
+add('4','Hiện giá một khoản tiền',R`PV`,R`\frac{⟦FV_n⟧}{(1 + ⟦r⟧)^{⟦n⟧}}`,{a:[R`-n`,R`C`,R`1/n`]});
+add('4','Ghép lãi m lần mỗi năm',R`FV_T`,R`C_0 \left(1 + ⟦\frac{r}{m}⟧\right)^{⟦m \cdot T⟧}`,{a:[R`r \cdot m`,R`T/m`,R`T`]});
+add('4','Lãi suất thực năm (EAR)',R`\T{EAR}`,R`\left(1 + ⟦\frac{APR}{m}⟧\right)^{⟦m⟧} - ⟦1⟧`,{e:'Khi m = 1 thì EAR = APR.',a:[R`APR \cdot m`,R`1/m`,R`m`]});
+add('4','APR từ EAR',R`APR`,R`⟦m⟧ \left[(1 + ⟦EAR⟧)^{⟦1/m⟧} - 1\right]`,{a:[R`APR`,R`1/m`,R`m`]});
+add('4','Ghép lãi liên tục (FV)',R`FV_T`,R`C_0 \times e^{⟦r T⟧}`,{a:[R`r/T`,R`-rT`,R`T/r`]});
+add('4','Hiện giá khi ghép lãi liên tục',R`PV`,R`FV \times e^{⟦-rT⟧}`,{a:[R`rT`,R`-r/T`]});
+add('4','EAR khi ghép lãi liên tục',R`\T{EAR}`,R`e^{⟦r⟧} - ⟦1⟧`,{e:'e ≈ 2,71828.',a:[R`rT`,R`m`]});
+add('4','Lãi đơn',R`FV`,R`PV \times (1 + ⟦r \times t⟧)`,{e:'Chỉ dùng khi đề ghi rõ “lãi đơn”.',a:[R`r^t`,R`r/t`]});
+add('4','Tìm lãi suất r','r',R`\left(\frac{⟦FV⟧}{⟦PV⟧}\right)^{⟦1/n⟧} - 1`,{a:[R`n`,R`1/m`],sw:1});
+add('4','Tìm số kỳ n','n',R`\frac{\ln(⟦FV/PV⟧)}{\ln(⟦1 + r⟧)}`,{e:'ln: logarit tự nhiên.',a:[R`PV/FV`,R`r`],sw:1});
+add('4','Hiện giá dòng tiền đều vĩnh viễn',R`PV`,R`\frac{⟦C⟧}{⟦r⟧}`,{a:[R`r - g`,R`1 + r`,R`C_0`]});
+add('4','Dòng tiền tăng trưởng đều vĩnh viễn',R`PV`,R`\frac{⟦C_1⟧}{⟦r - g⟧}`,{e:'C₁ là dòng tiền NĂM 1 (= C₀(1+g)).',a:[R`C_0`,R`r + g`,R`g - r`]});
+add('4','Hiện giá dòng tiền đều (niên kim)',R`PV`,R`C \times \frac{1 - ⟦\frac{1}{(1+r)^n}⟧}{⟦r⟧}`,{e:'Phần phân số là PVIFA(r, n).',a:[R`(1+r)^n`,R`r - g`,R`\frac{1}{(1+r)^{n-1}}`]});
+add('4','Giá trị tương lai dòng tiền đều',R`FV`,R`C \times \frac{⟦(1+r)^n⟧ - ⟦1⟧}{⟦r⟧}`,{a:[R`\frac{1}{(1+r)^n}`,R`1 + r`,R`r - g`]});
+add('4','Niên kim tăng trưởng đều',R`PV`,R`C \times \frac{1 - ⟦\left(\frac{1+g}{1+r}\right)^n⟧}{⟦r - g⟧}`,{e:'C ở đây là dòng tiền năm 1.',a:[R`\left(\frac{1+r}{1+g}\right)^n`,R`r`,R`g - r`]});
+add('4','Niên kim đầu kỳ',R`PV_{\T{đầu kỳ}}`,R`PV_{\T{cuối kỳ}} \times ⟦(1 + r)⟧`,{e:'Áp dụng cả cho FV. Khoản đầu tiên nhận/trả ngay hôm nay (t = 0).',a:[R`(1+r)^n`,R`\frac{1}{1+r}`,R`r`]});
+add('4','Niên kim trì hoãn',R`PV_0`,R`\frac{C \times PVIFA(r,n)}{(1+r)^{⟦T - 1⟧}}`,{e:'T là năm có khoản tiền ĐẦU TIÊN; giá trị niên kim nằm ở năm T − 1.',a:[R`T`,R`T + 1`,R`n`]});
+add('4','Khoản trả góp đều','C',R`\frac{⟦\T{Khoản vay}⟧}{⟦PVIFA(r,n)⟧}`,{e:'Trả theo tháng: r = APR/12, n = số tháng.',a:[R`FVIFA(r,n)`,R`(1+r)^n`],sw:1});
+add('4','Dư nợ còn lại sau k kỳ',R`\T{Dư nợ}_k`,R`C \times PVIFA(r,\ ⟦n - k⟧)`,{e:'n − k = số kỳ còn lại chưa trả.',a:[R`k`,R`n`,R`n + k`]});
+add('4','Lãi suất tháng từ EAR',R`r_{\T{tháng}}`,R`(1 + ⟦EAR⟧)^{⟦1/12⟧} - 1`,{e:'Đề cho EAR mà trả theo tháng thì đổi về lãi suất kỳ trước khi dùng PVIFA.',a:[R`12`,R`1/4`,R`APR`]});
+add('4','Lãi suất cho kỳ 2 năm',R`r_{\T{2 năm}}`,R`(1 + r_{\T{năm}})^{⟦2⟧} - 1`,{a:[R`1/2`,R`12`]});
+add('4','Hiện giá dòng tiền không đều',R`PV`,R`\sum_{t=1}^{n} \frac{⟦C_t⟧}{(1+r)^{⟦t⟧}}`,{e:'Chiết khấu từng khoản rồi cộng lại.',a:[R`n`,R`C_n`,R`t-1`]});
+
+/* ---- Chương 5 ---- */
+add('5','Giá trị hiện tại ròng (NPV)',R`NPV`,R`\sum_{t=1}^{n} \frac{CF_t}{(1+⟦r⟧)^{⟦t⟧}} ⟦- CF_0⟧`,{e:'NPV > 0 → nhận. Dự án loại trừ nhau: chọn NPV lớn nhất.',a:[R`IRR`,R`n`,R`+ CF_0`]});
+add('5','Định nghĩa IRR',null,R`⟦0⟧ = \sum_{t=1}^{n} \frac{CF_t}{(1+⟦IRR⟧)^{t}} - ⟦CF_0⟧`,{e:'IRR ≥ R → nhận (với dòng tiền thông thường).',a:[R`1`,R`R`,R`NPV`]});
+add('5','Chỉ số sinh lợi (PI)',R`PI`,R`\frac{⟦PV_{\T{dòng tiền sau đầu tư}}⟧}{⟦CF_0⟧} = 1 + \frac{⟦NPV⟧}{CF_0}`,{e:'CF₀ lấy số dương. PI > 1 → nhận.',a:[R`IRR`,R`PV`,R`r`]});
+add('5','Thời gian thu hồi vốn',R`\T{PP}`,R`⟦\T{Số năm trước thu hồi}⟧ + \frac{⟦\T{Chi phí còn lại}⟧}{⟦\T{Dòng tiền năm thu hồi}⟧}`,{e:'Dùng dòng tiền KHÔNG chiết khấu. Thu hồi có chiết khấu: cộng dồn CFₜ/(1+r)ᵗ.',a:[R`\T{Tổng dòng tiền}`,R`CF_0`],sw:[[1,2]]});
+add('5','Thời gian thu hồi (dòng tiền đều)',R`\T{PP}`,R`\frac{⟦CF_0⟧}{⟦C⟧}`,{a:[R`NPV`,R`r`],sw:1});
+add('5','NPV dòng tiền đều',R`NPV`,R`⟦-CF_0⟧ + ⟦C⟧ \times ⟦PVIFA(r,n)⟧`,{a:[R`+CF_0`,R`FVIFA(r,n)`,R`C_0`]});
+add('5','Nội suy IRR',R`IRR`,R`r_1 + ⟦NPV_1⟧ \times \frac{⟦r_2 - r_1⟧}{⟦NPV_1 - NPV_2⟧}`,{e:'r₁ cho NPV₁ > 0; r₂ cho NPV₂ < 0 (chọn 2 mức gần nhau).',a:[R`NPV_2`,R`r_1 - r_2`,R`NPV_1 + NPV_2`]});
+add('5','Quy tắc NPV',null,R`\T{Nhận dự án khi } NPV ⟦>⟧ ⟦0⟧`,{a:[R`<`,R`1`,R`R`]});
+add('5','Quy tắc PI',null,R`\T{Nhận dự án khi } PI ⟦>⟧ ⟦1⟧`,{a:[R`<`,R`0`]});
+add('5','Quy tắc IRR',null,R`\T{Nhận dự án khi } IRR ⟦\ge⟧ ⟦R⟧`,{a:[R`\le`,R`0`,R`NPV`]});
+add('5','IRR tăng thêm (dự án loại trừ)',null,R`IRR(\T{DA lớn} - \T{DA nhỏ}) ⟦>⟧ R \Rightarrow \T{chọn DA } ⟦\T{lớn}⟧`,{e:'Cũng là lãi suất tại đó NPV hai dự án bằng nhau (crossover).',a:[R`<`,R`\T{nhỏ}`]});
+
+/* ---- Chương 13: Đòn bẩy ---- */
+add('13','EBIT theo sản lượng',R`\T{EBIT}`,R`⟦Q⟧(⟦P⟧ - ⟦VC⟧) - ⟦FC⟧`,{e:'P − VC: số dư đảm phí đơn vị.',a:[R`I`,R`TC`],sw:[[1,2],[0,3]]});
+add('13','Sản lượng hòa vốn',R`Q^*`,R`\frac{⟦FC⟧}{⟦P - VC⟧}`,{a:[R`P + VC`,R`VC`,R`FC + I`]});
+add('13','Doanh thu hòa vốn',R`S^*`,R`\frac{⟦FC⟧}{⟦1 - VC\%⟧}`,{e:'VC% = tỷ lệ biến phí trên doanh thu.',a:[R`VC\%`,R`1 + VC\%`,R`P - VC`]});
+add('13','DOL (định nghĩa)',R`DOL`,R`\frac{⟦\%\Delta\T{EBIT}⟧}{⟦\%\Delta\T{DT}⟧}`,{e:'%Δ so với mức CƠ SỞ.',a:[R`\%\Delta\T{EPS}`],sw:1});
+add('13','DOL (công thức tính)',R`DOL`,R`\frac{⟦Q(P - VC)⟧}{⟦Q(P - VC) - FC⟧} = \frac{⟦\T{EBIT} + FC⟧}{⟦\T{EBIT}⟧}`,{a:[R`Q(P - VC) - FC - I`,R`\T{EBIT} - I`],sw:[[0,1],[2,3]]});
+add('13','DFL (định nghĩa)',R`DFL`,R`\frac{⟦\%\Delta\T{EPS}⟧}{⟦\%\Delta\T{EBIT}⟧}`,{a:[R`\%\Delta\T{DT}`],sw:1});
+add('13','DFL (công thức tính)',R`DFL`,R`\frac{⟦\T{EBIT}⟧}{\T{EBIT} - ⟦I⟧ - ⟦\frac{PD}{1 - T}⟧}`,{e:'Không có CP ưu đãi: DFL = EBIT / (EBIT − I).',a:[R`PD(1 - T)`,R`FC`,R`PD`]});
+add('13','DTL (định nghĩa)',R`DTL`,R`⟦DOL⟧ ⟦\times⟧ ⟦DFL⟧ = \frac{⟦\%\Delta\T{EPS}⟧}{⟦\%\Delta\T{DT}⟧}`,{e:'DOL và DFL tính tại cùng mức cơ sở.',a:[R`+`,R`\%\Delta\T{EBIT}`],sw:[[3,4]],ord:false});
+add('13','DTL (công thức tính)',R`DTL`,R`\frac{Q(P - VC)}{Q(P - VC) - ⟦FC⟧ - ⟦I⟧ - ⟦\frac{PD}{1 - T}⟧}`,{a:[R`PD`,R`VC`,R`PD(1-T)`],cm:[[0,1,2]]});
+add('13','EPS khi có cổ phần ưu đãi',R`\T{EPS}`,R`\frac{(\T{EBIT} - ⟦I⟧)(1 - ⟦T⟧) - ⟦PD⟧}{⟦n⟧}`,{e:'PD trừ SAU thuế.',a:[R`\frac{PD}{1-T}`,R`FC`,R`n_{\T{ưu đãi}}`]});
+add('13','Điểm hòa vốn tài chính',R`\T{EBIT}_{\T{EPS}=0}`,R`⟦I⟧ + ⟦\frac{PD}{1 - T}⟧`,{a:[R`PD(1-T)`,R`FC`,R`PD`],cm:[[0,1]]});
+add('13','Điểm bàng quan EBIT–EPS',null,R`\frac{(\T{EBIT} - ⟦I_1⟧)(1 - T) - PD_1}{⟦n_1⟧} = \frac{(\T{EBIT} - I_2)(1 - T) - PD_2}{n_2}`,{e:'So sánh 2 phương án tài trợ (vay nợ vs phát hành CP).',a:[R`I_2`,R`n_2`,R`FC`]});
+
+/* ---- Chương 15 ---- */
+add('15','Số CP cần — biểu quyết thông thường',R`\T{Số CP cần}`,R`\frac{⟦N⟧}{⟦2⟧} + ⟦1⟧`,{e:'N: tổng số CP có quyền biểu quyết.',a:[R`S + 1`,R`3`,R`S`]});
+add('15','Số CP cần — biểu quyết tích lũy',R`\T{Số CP cần}`,R`\frac{⟦N⟧}{⟦S + 1⟧} + ⟦1⟧`,{e:'S: số ghế được bầu trong lần bầu đó. Tỷ lệ ≈ 1/(S + 1).',a:[R`S`,R`2`,R`S - 1`]});
+add('15','Tổng phiếu (bầu tích lũy)',R`\T{Tổng phiếu}`,R`⟦\T{Số CP}⟧ \times ⟦\T{Số ghế cần bầu}⟧`,{e:'Được dồn hết phiếu cho 1 ứng viên.',a:[R`\T{Giá 1 CP}`,R`\T{Số ứng viên}`],cm:[[0,1]]});
+add('15','Phí cam kết hạn mức tín dụng',R`\T{Phí cam kết}`,R`⟦\T{Tỷ lệ phí}⟧ \times (⟦\T{Hạn mức}⟧ - ⟦\T{Số đã vay}⟧)`,{e:'Chỉ tính phí phần chưa dùng.',a:[R`\T{Lãi suất vay}`],sw:[[1,2]]});
+add('15','Giá mua lại trái phiếu (call price)',R`\T{Call price}`,R`⟦\T{Mệnh giá}⟧ + ⟦\T{Phần bù mua lại}⟧`,{e:'Phần bù thường bằng 1 kỳ coupon.',a:[R`\T{Giá thị trường}`,R`\T{Coupon}`],cm:[[0,1]]});
+add('15','Cổ tức ưu đãi tích lũy phải trả trước',R`\T{Phải trả}`,R`D_{\T{ưu đãi}} \times \T{Số CP ưu đãi} \times (⟦\T{Số năm còn nợ}⟧ + ⟦1⟧)`,{e:'Phải trả xong mới được chia cổ tức CP thường.',a:[R`2`,R`\T{Số năm phát hành}`]});
+add('15','Thuế trên cổ tức DN nhận từ DN khác',R`\T{Thuế}`,R`⟦30\%⟧ \times \T{Cổ tức} \times ⟦t_C⟧`,{e:'Được trừ 70% cổ tức nhận (luật Mỹ trong slide).',a:[R`70\%`,R`(1 - t_C)`]});
+
+/* ---- Chương 16–17 ---- */
+add('16','MM I không thuế',R`V_L`,R`⟦V_U⟧ = \frac{\T{EBIT}}{⟦R_0⟧}`,{e:'Cấu trúc vốn không ảnh hưởng giá trị DN.',a:[R`V_U + t_C B`,R`R_S`,R`R_B`]});
+add('16','MM II không thuế',R`R_S`,R`R_0 + \frac{⟦B⟧}{⟦S⟧}(⟦R_0 - R_B⟧)`,{a:[R`R_B - R_0`,R`V`,R`(1 - t_C)(R_0 - R_B)`],sw:1});
+add('16','WACC không thuế',R`WACC`,R`\frac{⟦B⟧}{V} R_B + \frac{⟦S⟧}{V} R_S = ⟦R_0⟧`,{a:[R`R_B`,R`R_S`],sw:1});
+add('16','Lá chắn thuế mỗi năm',R`\T{Lá chắn thuế}`,R`⟦t_C⟧ \cdot ⟦R_B⟧ \cdot ⟦B⟧`,{a:[R`R_S`,R`S`,R`(1 - t_C)`],cm:[[0,1,2]]});
+add('16','PV lá chắn thuế (nợ vĩnh viễn)',R`PV_{\T{lá chắn}}`,R`⟦t_C⟧ \cdot ⟦B⟧`,{e:'Nợ có kỳ hạn: PV = Σ t_C·Lãiₜ/(1 + R_B)ᵗ.',a:[R`R_B`,R`S`,R`R_0`],cm:[[0,1]]});
+add('16','Giá trị DN không nợ (có thuế)',R`V_U`,R`\frac{\T{EBIT} \times ⟦(1 - t_C)⟧}{⟦R_0⟧}`,{a:[R`t_C`,R`R_S`,R`WACC`]});
+add('16','MM I có thuế',R`V_L`,R`⟦V_U⟧ + ⟦t_C B⟧`,{e:'B = k·V_U ⇒ V_L = V_U(1 + t_C·k); B = k·V_L ⇒ V_L = V_U/(1 − t_C·k).',a:[R`t_C R_B B`,R`(1 - t_C)B`,R`V_L`],cm:[[0,1]]});
+add('16','MM II có thuế',R`R_S`,R`R_0 + \frac{B}{S}(⟦1 - t_C⟧)(⟦R_0 - R_B⟧)`,{e:'S = V_L − B.',a:[R`t_C`,R`R_B - R_0`,R`1 + t_C`]});
+add('16','WACC có thuế',R`WACC`,R`\frac{S}{V} R_S + \frac{B}{V} R_B ⟦(1 - t_C)⟧ = R_0\left[1 - ⟦t_C \frac{B}{V}⟧\right]`,{e:'Dùng giá trị thị trường V_L.',a:[R`t_C`,R`(1 + t_C)`,R`t_C \frac{S}{V}`]});
+add('16','Giá CP khi công bố vay nợ mua lại CP',R`P_{\T{mới}}`,R`\frac{⟦V_U + t_C B⟧}{⟦N⟧}`,{e:'Số CP mua lại = B / P mới. Giá tăng ngay khi công bố vì cổ đông hưởng lá chắn thuế.',a:[R`V_U`,R`V_L - B`,R`N - B/P`]});
+add('16','Số CP mua lại bằng tiền vay',R`\T{Số CP mua lại}`,R`\frac{⟦B⟧}{⟦P⟧}`,{e:'P = S / số CP ban đầu.',a:[R`S`,R`V_L`],sw:1});
+add('16','Giá CP ngầm định (2 phương án)',R`P`,R`\frac{⟦B_2 - B_1⟧}{⟦N_1 - N_2⟧}`,{a:[R`N_1 + N_2`,R`B_1 + B_2`],sw:1});
+add('16','EBIT hòa vốn 2 phương án',null,R`\frac{\T{EBIT} - ⟦I_1⟧}{⟦N_1⟧} = \frac{\T{EBIT} - I_2}{N_2}`,{e:'PA1 không nợ: EBIT* = I₂·N₁ / (N₁ − N₂).',a:[R`I_2`,R`N_2`]});
+add('16','Lý thuyết đánh đổi (Ch.17)',R`V_L`,R`V_U + ⟦t_C B⟧ - ⟦PV(\T{chi phí kiệt quệ})⟧`,{e:'Tối ưu khi lợi ích thuế biên = chi phí kiệt quệ biên.',a:[R`PV(\T{lá chắn thuế})`,R`(1 - t_C)B`]});
+
+/* ---- Chương 19 ---- */
+add('19','Giá ngày GDKHQ (không thuế)',R`P_X`,R`⟦P_0⟧ - ⟦D⟧`,{a:[R`D(1 - t_D)`,R`P_0 + D`]});
+add('19','Giá ngày GDKHQ (có thuế cổ tức)',R`P_X`,R`P_0 - D \times ⟦(1 - t_D)⟧`,{a:[R`t_D`,R`(1 + t_D)`]});
+add('19','Giá GDKHQ tổng quát',null,R`\frac{P_0 - P_X}{D} = \frac{⟦1 - t_P⟧}{⟦1 - t_G⟧}`,{e:'t_P: thuế cổ tức; t_G: thuế lãi vốn.',a:[R`t_P`,R`t_G`],sw:1});
+add('19','Tỷ lệ chi trả cổ tức',R`\T{Tỷ lệ chi trả}`,R`\frac{⟦DPS⟧}{⟦EPS⟧}`,{a:[R`P`,R`\T{LNR}`],sw:1});
+add('19','Tỷ suất cổ tức',R`\T{Tỷ suất cổ tức}`,R`\frac{⟦DPS⟧}{⟦P⟧}`,{a:[R`EPS`],sw:1});
+add('19','Cổ tức mỗi CP (Việt Nam)',R`DPS`,R`⟦\T{Tỷ lệ cổ tức}⟧ \times ⟦\T{10.000 đ}⟧`,{e:'“Tỷ lệ cổ tức 18%” là % trên MỆNH GIÁ, không phải trên lợi nhuận.',a:[R`\T{EPS}`,R`\T{Giá thị trường}`]});
+add('19','Số CP mua lại',R`\T{Số CP mua lại}`,R`\frac{⟦\T{Tiền mua lại}⟧}{⟦\T{Giá}⟧}`,{a:[R`\T{EPS}`,R`\T{Mệnh giá}`],sw:1});
+add('19','EPS sau mua lại CP',R`EPS_{\T{mới}}`,R`\frac{⟦\T{LNR}⟧}{⟦N - \T{CP mua lại}⟧}`,{e:'P = P/E × EPS; P/E coi như không đổi sau mua lại.',a:[R`N + \T{CP mua lại}`,R`N`]});
+add('19','Cổ tức bằng cổ phần tỷ lệ x',null,R`N_{\T{mới}} = N ⟦(1 + x)⟧,\quad P_{\T{mới}} = \frac{P_0}{⟦1 + x⟧}`,{e:'10% → x = 0,10.',a:[R`(1 - x)`,R`1 - x`,R`x`]});
+add('19','Chia tách cổ phần “b đổi a”',null,R`N_{\T{mới}} = N \times ⟦\frac{b}{a}⟧,\quad P_{\T{mới}} = P \times ⟦\frac{a}{b}⟧`,{e:'Mệnh giá mới = mệnh giá × a/b. Chia 3-đổi-1: 1 CP cũ → 3 CP mới.',sw:1});
+add('19','MM: phát hành CP để trả thêm cổ tức',R`\T{Số CP mới}`,R`\frac{⟦\T{Tiền cần}⟧}{⟦P_X⟧}`,{e:'Giá trị DN không đổi.',a:[R`P_0`,R`EPS`],sw:1});
+add('19','Cổ tức tự tạo',R`\T{Số CP bán}`,R`\frac{⟦\T{Tiền muốn nhận} - \T{Cổ tức nhận}⟧}{⟦\T{Giá CP}⟧}`,{e:'Dương = bán bớt; âm = mua thêm.',a:[R`\T{Cổ tức nhận}`,R`\T{Mệnh giá}`]});
+add('19','Mô hình Lintner',R`Div_1`,R`Div_0 + ⟦s⟧ \times (⟦t \times EPS_1⟧ - ⟦Div_0⟧)`,{e:'t: tỷ lệ chi trả mục tiêu; s: tốc độ điều chỉnh.',a:[R`t`,R`EPS_0`,R`s \times EPS_1`]});
+
+/* ---- Chương 26 ---- */
+add('26','Kỳ tồn kho',R`\T{Kỳ tồn kho}`,R`\frac{365}{⟦\T{GVHB}⟧ / ⟦\T{HTK bq}⟧}`,{e:'HTK bq = (đầu + cuối)/2; dùng GIÁ VỐN.',a:[R`\T{DT}`,R`\T{PT bq}`],sw:1});
+add('26','Kỳ thu tiền',R`\T{Kỳ thu tiền}`,R`\frac{365}{⟦\T{DT bán chịu}⟧ / ⟦\T{PT bq}⟧}`,{e:'Dùng DOANH THU.',a:[R`\T{GVHB}`,R`\T{Phải trả bq}`],sw:1});
+add('26','Kỳ trả tiền',R`\T{Kỳ trả tiền}`,R`\frac{365}{⟦\T{GVHB}⟧ / ⟦\T{Phải trả bq}⟧}`,{e:'Dùng GIÁ VỐN.',a:[R`\T{DT}`,R`\T{PT bq}`],sw:1});
+add('26','Chu kỳ kinh doanh',R`\T{Chu kỳ KD}`,R`⟦\T{Kỳ tồn kho}⟧ + ⟦\T{Kỳ thu tiền}⟧`,{e:'Từ lúc có hàng → bán → thu tiền.',a:[R`\T{Kỳ trả tiền}`,R`\T{Chu kỳ tiền mặt}`],cm:[[0,1]]});
+add('26','Chu kỳ tiền mặt',R`\T{Chu kỳ TM}`,R`⟦\T{Chu kỳ KD}⟧ - ⟦\T{Kỳ trả tiền}⟧`,{a:[R`\T{Kỳ thu tiền}`,R`\T{Kỳ tồn kho}`],sw:1});
+add('26','Tiền thu trong quý',R`\T{Thu quý}`,R`\T{PT đầu quý} + \frac{⟦90 - ACP⟧}{⟦90⟧} \times ⟦\T{DT quý}⟧`,{e:'ACP 45 → thu 1/2 trong quý; 60 → 1/3; 30 → 2/3.',a:[R`ACP`,R`365`,R`\T{DT quý trước}`]});
+add('26','Phải thu cuối quý',R`\T{PT cuối quý}`,R`\frac{⟦ACP⟧}{⟦90⟧} \times ⟦\T{DT quý}⟧`,{a:[R`90 - ACP`,R`365`]});
+add('26','Tiền thu theo tháng',R`\T{Thu}_t`,R`a \cdot DT_{⟦t⟧} + b \cdot DT_{⟦t-1⟧} + c \cdot DT_{⟦t-2⟧}`,{e:'a, b, c: % thu trong tháng, tháng sau, tháng thứ hai.',a:[R`t+1`],sw:[[0,1],[1,2]]});
+add('26','Tiền trả trong quý',R`\T{Trả quý}`,R`\frac{⟦90 - \T{kỳ trả}⟧}{90} \times \T{Mua quý này} + \frac{⟦\T{kỳ trả}⟧}{90} \times \T{Mua quý trước}`,{e:'Mua hàng thường = % DT QUÝ SAU.',a:[R`ACP`],sw:1});
+add('26','Tiền cuối kỳ (ngân sách tiền mặt)',R`\T{Tiền cuối}`,R`⟦\T{Tiền đầu}⟧ + ⟦\T{Thu} - \T{Chi}⟧`,{e:'Thặng dư (thâm hụt) = Tiền cuối − Số dư tối thiểu.',a:[R`\T{Chi} - \T{Thu}`,R`\T{Số dư tối thiểu}`],cm:[[0,1]]});
+add('26','Lãi suất thực khi có số dư bù trừ',R`r_{\T{thực}}`,R`\frac{⟦i⟧}{⟦1 - cb⟧}`,{e:'cb: tỷ lệ số dư bù trừ. Số phải vay = Số cần dùng / (1 − cb).',a:[R`1 - i`,R`1 + cb`,R`cb`]});
+add('26','Số tiền phải vay khi có số dư bù trừ',R`\T{Số phải vay}`,R`\frac{⟦\T{Số cần dùng}⟧}{⟦1 - cb⟧}`,{a:[R`1 + cb`,R`cb`,R`1 - i`]});
+add('26','Lãi suất kỳ khi trả lãi trước',R`r_{\T{kỳ}}`,R`\frac{⟦i⟧}{⟦1 - i⟧}`,{a:[R`1 + i`,R`1 - cb`,R`cb`]});
+add('26','Chi phí bao thanh toán (EAR)',R`\T{EAR}`,R`\left(1 + ⟦\frac{d}{1 - d}⟧\right)^{⟦365/ACP⟧} - 1`,{e:'d: % chiết khấu khi bán khoản phải thu.',a:[R`ACP/365`,R`d`,R`\frac{1 - d}{d}`]});
+add('26','Tiền suy từ bảng cân đối',R`\T{Tiền}`,R`\T{NDH} + \T{VCSH} + ⟦\T{NNH}⟧ - ⟦\T{TSNH khác tiền}⟧ - ⟦\T{TSCĐ}⟧`,{e:'Từ TS = NV.',a:[R`\T{TSNH}`,R`\T{HTK}`],cm:[[1,2]]});
+
+/* ---- Chương 27 ---- */
+add('27','Trôi nổi (float)',R`\T{Float}`,R`⟦\T{Số dư khả dụng}⟧ - ⟦\T{Số dư sổ sách}⟧`,{e:'Số dư khả dụng = số dư tại ngân hàng.',a:[R`\T{Số dư tối thiểu}`],sw:1});
+add('27','Trôi nổi chi',R`\T{Trôi nổi chi}`,R`⟦\T{Séc phát hành/ngày}⟧ \times ⟦\T{Số ngày séc chưa thanh toán}⟧`,{e:'Mang dấu dương.',a:[R`\T{Lãi suất}`,R`365`],cm:[[0,1]]});
+add('27','Trôi nổi thu',R`\T{Trôi nổi thu}`,R`⟦-⟧(\T{Séc thu/ngày} \times ⟦\T{Số ngày chờ}⟧)`,{e:'Mang dấu âm.',a:[R`+`,R`365`]});
+add('27','Trôi nổi ròng',R`\T{Trôi nổi ròng}`,R`⟦\T{Trôi nổi chi}⟧ + ⟦\T{Trôi nổi thu}⟧`,{a:[R`\T{Số dư sổ sách}`,R`\T{Số dư khả dụng}`],cm:[[0,1]]});
+add('27','Trôi nổi bình quân ngày',R`\T{Float bq ngày}`,R`\frac{⟦\sum(\T{Số tiền} \times \T{Số ngày trễ})⟧}{⟦\T{Số ngày trong kỳ}⟧}`,{e:'= Thu bq ngày × thời gian trễ bq có trọng số (Σ tỷ trọng tiền × số ngày trễ).',a:[R`\T{Số lần thu}`,R`365`],sw:1});
+add('27','Lockbox: tiền được giải phóng',R`\T{Tiền giải phóng}`,R`⟦\T{Thu bq ngày}⟧ \times ⟦\T{Số ngày rút ngắn}⟧`,{a:[R`\T{Lãi suất năm}`,R`365`],cm:[[0,1]]});
+add('27','Lockbox: lợi ích mỗi năm',R`\T{Lợi ích năm}`,R`⟦\T{Tiền giải phóng}⟧ \times ⟦\T{Lãi suất năm}⟧`,{a:[R`\T{Chi phí năm}`,R`365`],cm:[[0,1]]});
+add('27','Lockbox: NPV',R`NPV`,R`⟦\T{Tiền giải phóng}⟧ - \frac{⟦\T{Chi phí năm}⟧}{⟦\T{Lãi suất năm}⟧}`,{e:'Chi phí năm = phí mỗi séc × số séc/ngày × 365 (nếu đề cho).',a:[R`365`,R`\T{Lợi ích năm}`],sw:[[1,2]]});
+
+/* ---- Chương 28 ---- */
+add('28','Khoản phải thu',R`\T{PT}`,R`⟦\frac{\T{DT năm}}{365}⟧ \times ⟦ACP⟧`,{e:'DT bình quân ngày × kỳ thu tiền.',a:[R`\frac{365}{\T{DT năm}}`,R`\T{Kỳ trả tiền}`],cm:[[0,1]]});
+add('28','Chi phí bỏ qua chiết khấu (EAR)',R`\T{EAR}`,R`\left(1 + ⟦\frac{d}{1 - d}⟧\right)^{⟦\frac{365}{\T{Hạn TD} - \T{Hạn CK}}⟧} - 1`,{e:'2/10 net 30 → d = 0,02; 30 − 10 = 20 ngày.',a:[R`\frac{365}{\T{Hạn TD}}`,R`\frac{1 - d}{d}`,R`d`]});
+add('28','NPV khi đổi chính sách tín dụng',R`NPV`,R`-[⟦PQ⟧ + ⟦v(Q' - Q)⟧] + \frac{⟦(P - v)(Q' - Q)⟧}{⟦R⟧}`,{e:'v: biến phí đơn vị; Q, Q′: sản lượng cũ/mới mỗi tháng; R: lãi suất/tháng.',a:[R`P(Q' - Q)`,R`PQ'`,R`1 + R`]});
+add('28','Sản lượng tăng thêm hòa vốn',R`Q' - Q`,R`\frac{⟦PQ⟧}{⟦(P - v)/R⟧ - ⟦v⟧}`,{e:'Cho NPV đổi chính sách = 0.',a:[R`P`,R`(P - v)R`]});
+add('28','NPV bán chịu một lần',R`NPV`,R`-⟦v⟧ + \frac{⟦(1 - \pi)P⟧}{⟦1 + R⟧}`,{e:'π: xác suất khách không trả.',a:[R`\pi P`,R`R`,R`P`]});
+add('28','Xác suất vỡ nợ hòa vốn',R`\pi^*`,R`1 - \frac{⟦v(1 + R)⟧}{⟦P⟧}`,{a:[R`v`,R`P(1+R)`],sw:1});
+add('28','NPV khách hàng thường xuyên',R`NPV`,R`-v + \frac{⟦(1 - \pi)(P - v)⟧}{⟦R⟧}`,{e:'Trả lần đầu thì mua mãi và luôn trả.',a:[R`1 + R`,R`(1 - \pi)P`]});
+add('28','EOQ',R`Q^*`,R`\sqrt{\frac{⟦2⟧ \times ⟦T⟧ \times ⟦F⟧}{⟦CC⟧}}`,{e:'T: lượng dùng/năm; F: phí mỗi lần đặt; CC: phí tồn trữ/đơn vị/năm.',a:[R`Q`,R`\frac{1}{2}`],sw:[[2,3]],cm:[[0,1,2]]});
+add('28','Tổng chi phí tồn kho',R`TC`,R`\frac{⟦Q⟧}{⟦2⟧} \times ⟦CC⟧ + \frac{⟦T⟧}{⟦Q⟧} \times ⟦F⟧`,{e:'Q/2: tồn kho bq; T/Q: số lần đặt hàng/năm.',sw:[[2,5]],a:[R`T`],ord:false});
+add('28','Điểm tái đặt hàng',R`\T{Điểm tái đặt}`,R`⟦\T{Lượng dùng/ngày}⟧ \times ⟦\T{Thời gian giao hàng}⟧ + ⟦\T{Tồn kho an toàn}⟧`,{a:[R`\T{EOQ}`,R`365`],cm:[[0,1]]});
+
+/* ---- Chương 29 ---- */
+add('29','Lợi ích hợp lực (synergy)',R`\T{Synergy}`,R`⟦V_{AB}⟧ - (⟦V_A + V_B⟧)`,{e:'= Σ ΔCFₜ/(1 + r)ᵗ, ΔCF = ΔDT − ΔChi phí − ΔThuế − ΔNhu cầu vốn.',a:[R`V_A`,R`V_B^*`],sw:1});
+add('29','Giá trị B đối với A',R`V_B^*`,R`⟦V_B⟧ + ⟦\T{Synergy}⟧`,{a:[R`\T{Premium}`,R`V_A`],cm:[[0,1]]});
+add('29','NPV mua lại bằng tiền',R`NPV`,R`V_B^* - \T{Tiền trả} = ⟦\T{Synergy}⟧ - ⟦\T{Premium}⟧`,{e:'Premium = Giá trả − V_B.',a:[R`V_A`],sw:1});
+add('29','Tỷ lệ sở hữu của cổ đông B (α)',R`\alpha`,R`\frac{⟦\T{CP mới cho B}⟧}{⟦N_A + \T{CP mới}⟧}`,{a:[R`N_A`,R`N_B`]});
+add('29','NPV mua lại bằng cổ phần',R`NPV`,R`V_B^* - ⟦\alpha⟧ \times ⟦V_{AB}⟧`,{e:'Chi phí = α × V_AB.',a:[R`1 - \alpha`,R`V_A`,R`V_B`]});
+add('29','Giá CP sau sáp nhập',R`P_{\T{sau}}`,R`\frac{⟦V_{AB}⟧}{⟦N_A + \T{CP mới}⟧}`,{a:[R`V_A`,R`N_A`],sw:1});
+add('29','EPS sau sáp nhập',R`EPS_{\T{sau}}`,R`\frac{⟦LNR_A + LNR_B⟧}{⟦N_A + \T{CP mới}⟧}`,{e:'EPS tăng do “bootstrap” không tạo giá trị nếu không có synergy.',a:[R`LNR_A`,R`N_A`]});
+
+/* ============ CHUẨN BỊ ============ */
+F.forEach(it => {
+  it.id = it.c + '|' + it.n;
+  it.parts = it.t.split(/⟦([\s\S]*?)⟧/);
+  it.toks = it.parts.filter((_, i) => i % 2);
+});
+const build = (it, fn) => it.parts.map((p, i) => i % 2 ? fn((i - 1) / 2, p) : p).join('');
+const rhs = (it, fn) => build(it, fn || ((k, p) => p));
+const full = (it, fn) => (it.L ? it.L + ' = ' : '') + rhs(it, fn);
+const squash = s => s.replace(/\s+/g, '');
+const BLANK = R`\class{blank}{\boxed{\,?\,}}`;
+const CHMAP = Object.fromEntries(CHAPTERS.map(c => [c[0], c]));
+const byCh = {}; F.forEach(it => (byCh[it.c] = byCh[it.c] || []).push(it));
+const chTokens = {}; Object.keys(byCh).forEach(c => chTokens[c] = [...new Set(byCh[c].flatMap(it => it.toks))]);
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// Các phiên bản sai của công thức
+function wrongs(it) {
+  if (it._w) return it._w;
+  const right = squash(full(it)), seen = new Set([right]), pri = [], rest = [];
+  const push = (arr, t) => { const s = squash(t); if (!seen.has(s)) { seen.add(s); arr.push(t); } };
+  it.w.forEach(t => push(pri, t));
+  it.sw.forEach(([i, j]) => { if (it.toks[i] != null && it.toks[j] != null) push(pri, full(it, (k, p) => k === i ? it.toks[j] : k === j ? it.toks[i] : p)); });
+  it.toks.forEach((tok, k) => it.a.forEach(alt => { if (squash(alt) !== squash(tok)) push(rest, full(it, (kk, p) => kk === k ? alt : p)); }));
+  const fb = [];
+  it.toks.forEach((tok, k) => chTokens[it.c].forEach(alt => { if (squash(alt) !== squash(tok) && !it.toks.includes(alt)) push(fb, full(it, (kk, p) => kk === k ? alt : p)); }));
+  return it._w = { pri, rest, fb };
+}
+function pickWrongs(it, n) {
+  const w = wrongs(it), out = [];
+  const pool = [...shuffle(w.pri).slice(0, 2), ...shuffle(w.rest), ...shuffle(w.pri).slice(2), ...shuffle(w.fb)];
+  for (const t of pool) { if (out.length >= n) break; if (!out.includes(t)) out.push(t); }
+  return out;
+}
+const wrongCount = it => { const w = wrongs(it); return w.pri.length + w.rest.length + w.fb.length; };
+
+// Đáp án nhiễu cho ô trống
+function tokDistractors(it, k, n) {
+  const tok = it.toks[k], s0 = squash(tok), out = [], seen = new Set([s0]);
+  const add1 = t => { const s = squash(t); if (!seen.has(s)) { seen.add(s); out.push(t); } };
+  shuffle([...it.a, ...it.toks]).slice(0, 6).forEach(t => out.length < Math.min(2, n) && add1(t));
+  shuffle(chTokens[it.c]).forEach(t => out.length < n && add1(t));
+  shuffle(F.flatMap(x => x.toks)).forEach(t => out.length < n && add1(t));
+  return out;
+}
+
+// Chuẩn hoá để so đáp án gõ tay
+function plain(tex) {
+  return tex.replace(/\\(?:T|text)\{([^{}]*)\}/g, '$1').replace(/\\(left|right)/g, '').replace(/\\[,;! ]/g, ' ')
+    .replace(/\\(times|cdot)/g, '*').replace(/\\%/g, '%').replace(/\\Delta/g, 'Δ').replace(/\\pi/g, 'π').replace(/\\alpha/g, 'α');
+}
+const typeable = tok => { const p = plain(tok); return !/\\/.test(p) && p.replace(/[{}_^]/g, '').length <= 34; };
+function norm(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase()
+    .replace(/delta/g, 'δ').replace(/[−–]/g, '-').replace(/×/g, '*').replace(/,/g, '.').replace(/[\s_{}^]/g, '');
+}
+
+/* ============ LƯU TIẾN ĐỘ ============ */
+const KEY = 'qttc-congthuc-v1';
+const store = (() => {
+  const d = { items: {}, best: 0, sessions: 0, answered: 0, prefs: {} };
+  try { const r = localStorage.getItem(KEY); if (r) Object.assign(d, JSON.parse(r)); } catch (e) {}
+  return d;
+})();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const rec = id => store.items[id] || (store.items[id] = { b: 0, s: 0, c: 0, w: 0 });
+function grade(it, ok) {
+  const r = rec(it.id); r.s++; r.t = Date.now();
+  if (ok) { r.c++; r.b = Math.min(5, r.b + 1); } else { r.w++; r.b = Math.max(0, r.b - 2); }
+  store.answered++;
+}
+const weight = it => { const r = store.items[it.id]; if (!r || !r.s) return 5; return (6 - r.b) ** 2 * (r.w > r.c ? 1.5 : 1); };
+const mastered = it => (store.items[it.id]?.b || 0) >= 3;
+
+/* ============ MATHJAX ============ */
+const pendingMath = []; let mjq = Promise.resolve();
+function typeset(node) {
+  if (!window.MathJax || !MathJax.typesetPromise) { pendingMath.push(node); return; }
+  mjq = mjq.then(() => MathJax.typesetPromise([node])).catch(e => console.warn(e));
+}
+function flushMath() { pendingMath.splice(0).forEach(typeset); }
+function math(tex, cls = 'fx') { const s = document.createElement('div'); s.className = cls; s.textContent = '\\(\\displaystyle ' + tex + '\\)'; return s; }
+
+/* ============ KIỂU CÂU HỎI ============ */
+const MODES = {
+  mcq:   { label: 'Chọn công thức đúng', w: 3,   ok: it => wrongCount(it) >= 3 },
+  cloze: { label: 'Điền chỗ trống',      w: 3,   ok: it => it.toks.length >= 1 },
+  type:  { label: 'Gõ phần còn thiếu',   w: 2,   ok: it => it.toks.some(typeable) },
+  tf:    { label: 'Đúng hay sai',         w: 2,   ok: it => wrongCount(it) >= 1 },
+  order: { label: 'Lắp ráp công thức',    w: 2,   ok: it => it.ord && it.toks.length >= 3 },
+  name:  { label: 'Gọi tên công thức',    w: 2,   ok: () => true },
+  match: { label: 'Ghép cặp',             w: 1.5, ok: () => true },
+  flash: { label: 'Thẻ nhớ',              w: 1,   ok: () => true },
+};
+
+/* ============ GIAO DIỆN TRANG CHỦ ============ */
+const $ = id => document.getElementById(id);
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const prefs = store.prefs;
+prefs.ch = prefs.ch || CHAPTERS.map(c => c[0]);
+prefs.modes = prefs.modes || Object.keys(MODES);
+prefs.n = prefs.n || 20;
+
+function renderHome() {
+  const total = F.length, m = F.filter(mastered).length;
+  const st = $('stats'); st.replaceChildren();
+  [[total, 'công thức'], [m, 'đã thuộc'], [store.best, 'điểm kỷ lục'], [store.answered, 'lượt trả lời']].forEach(([v, l]) => {
+    const s = h('span'); s.append(h('b', null, v), ' ' + l); st.append(s);
+  });
+  const chips = $('chips'); chips.replaceChildren();
+  CHAPTERS.forEach(([id, short, name]) => {
+    const items = byCh[id] || [], mm = items.filter(mastered).length;
+    const b = h('button', 'chip'); b.setAttribute('aria-pressed', prefs.ch.includes(id));
+    const ct = h('span', 'ct'); ct.append(h('span', null, short + ' · ' + name), h('span', 'num', mm + '/' + items.length));
+    const bar = h('span', 'bar'); const fill = h('i'); fill.style.width = (items.length ? mm / items.length * 100 : 0) + '%'; bar.append(fill);
+    b.append(ct, bar);
+    b.onclick = () => { prefs.ch = prefs.ch.includes(id) ? prefs.ch.filter(x => x !== id) : [...prefs.ch, id]; save(); renderHome(); };
+    chips.append(b);
+  });
+  const modes = $('modes'); modes.replaceChildren();
+  Object.entries(MODES).forEach(([k, md]) => {
+    const b = h('button', 'pill', md.label); b.setAttribute('aria-pressed', prefs.modes.includes(k));
+    b.onclick = () => {
+      if (prefs.modes.includes(k)) { if (prefs.modes.length > 1) prefs.modes = prefs.modes.filter(x => x !== k); }
+      else prefs.modes = [...prefs.modes, k];
+      save(); renderHome();
+    };
+    modes.append(b);
+  });
+  $('count').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === prefs.n));
+  const pool = poolItems(), weak = weakItems();
+  $('start').disabled = !pool.length;
+  $('weak').disabled = !weak.length;
+  $('weak').textContent = weak.length ? `Ôn ${weak.length} công thức hay sai` : 'Ôn công thức hay sai';
+  $('poolInfo').textContent = pool.length
+    ? `Đang chọn ${pool.length} công thức từ ${prefs.ch.length} chương. Mỗi lượt lấy ngẫu nhiên, ưu tiên công thức bạn chưa thuộc.`
+    : 'Chọn ít nhất một chương để bắt đầu.';
+}
+const poolItems = () => F.filter(it => prefs.ch.includes(it.c));
+const weakItems = () => poolItems().filter(it => { const r = store.items[it.id]; return r && r.s && r.b <= 1; });
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+  const p = b.dataset.preset;
+  prefs.ch = p === 'all' ? CHAPTERS.map(c => c[0]) : p === 'mid' ? ['2', '3', '4', '5'] : ['13', '15', '16', '19', '26', '27', '28'];
+  save(); renderHome();
+});
+$('count').querySelectorAll('button').forEach(b => b.onclick = () => { prefs.n = +b.dataset.n; save(); renderHome(); });
+
+/* ============ PHIÊN CHƠI ============ */
+let S = null;
+function wsample(items, k) {
+  const pool = items.map(it => ({ it, w: weight(it) })), out = [];
+  while (out.length < k && pool.length) {
+    let x = Math.random() * pool.reduce((s, p) => s + p.w, 0), i = 0;
+    for (; i < pool.length - 1; i++) { x -= pool[i].w; if (x <= 0) break; }
+    out.push(pool.splice(i, 1)[0].it);
+  }
+  return out;
+}
+function chooseMode(it, prev) {
+  let opts = prefs.modes.filter(m => MODES[m].ok(it));
+  if (!opts.length) opts = ['name'];
+  if (opts.length > 1) opts = opts.filter(m => m !== prev);
+  let x = Math.random() * opts.reduce((s, m) => s + MODES[m].w, 0);
+  for (const m of opts) { x -= MODES[m].w; if (x <= 0) return m; }
+  return opts[opts.length - 1];
+}
+function startSession(items, count) {
+  if (!items.length) return;
+  const seq = [];
+  while (seq.length < count) {
+    const batch = wsample(items, Math.min(items.length, count - seq.length));
+    if (seq.length && batch.length > 1 && batch[0] === seq[seq.length - 1]) batch.push(batch.shift());
+    seq.push(...batch);
+  }
+  let prev = null;
+  const queue = seq.map(it => { const m = chooseMode(it, prev); prev = m; return { it, mode: m }; });
+  S = { queue, i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, missed: new Map(), t0: Date.now(), pool: items };
+  show('play'); nextQ(true);
+}
+$('start').onclick = () => startSession(poolItems(), prefs.n);
+$('weak').onclick = () => { const w = weakItems(); startSession(w, Math.min(prefs.n, Math.max(10, w.length * 2))); };
+$('quit').onclick = () => finish();
+
+function hud() {
+  $('qnum').textContent = `${Math.min(S.i + 1, S.queue.length)}/${S.queue.length}`;
+  $('progbar').style.width = (S.i / S.queue.length * 100) + '%';
+  $('score').textContent = S.score.toLocaleString('vi-VN');
+  const c = $('combo');
+  c.textContent = S.streak >= 2 ? `Chuỗi ×${S.streak}` : `Chuỗi ${S.streak}`;
+  c.classList.toggle('off', S.streak < 2);
+}
+function nextQ(first) {
+  if (!first) S.i++;
+  if (S.i >= S.queue.length) return finish();
+  hud();
+  const q = S.queue[S.i];
+  S.answered = false; S.qStart = Date.now(); S.keys = null; S.onEnter = null;
+  const card = $('card'); card.className = 'card'; card.replaceChildren();
+  const meta = h('div', 'meta');
+  meta.append(h('span', 'mode', MODES[q.mode].label), h('span', 'tag', CHMAP[q.it.c][1] + ' · ' + CHMAP[q.it.c][2]));
+  card.append(meta);
+  RENDER[q.mode](q.it, card);
+  typeset(card);
+  window.scrollTo({ top: 0 });
+  const f = card.querySelector('.opt:not(:disabled), .tok, input');
+  if (f) f.focus({ preventScroll: true });
+}
+function prompt(card, before, name, after) {
+  const p = h('p', 'prompt'); p.append(before); if (name) p.append(h('strong', null, name)); if (after) p.append(after); card.append(p); return p;
+}
+function stage(card, tex) { const s = h('div', 'stage'); const m = math(tex); s.append(m); card.append(s); return m; }
+
+// chấm điểm chung
+function resolve(it, ok, card, opts = {}) {
+  if (S.answered) return; S.answered = true;
+  const secs = (Date.now() - S.qStart) / 1000;
+  let pts = 0;
+  if (ok) {
+    const speed = opts.noSpeed ? 0 : Math.round(Math.max(0, Math.min(50, 50 * (1 - (secs - 4) / 22))));
+    pts = Math.round(((opts.base ?? 100) + speed) * (1 + 0.2 * Math.min(S.streak, 5)));
+    S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); S.correct++; S.score += pts;
+    const c = $('combo'); c.classList.remove('pop'); void c.offsetWidth; if (S.streak >= 2) c.classList.add('pop');
+  } else {
+    S.streak = 0; S.missed.set(it.id, it);
+  }
+  if (!opts.skipGrade) grade(it, ok);
+  save(); hud();
+  card.classList.add(ok ? 'ok' : 'no');
+  card.querySelectorAll('.opt, .tok, input, .act').forEach(b => b.disabled = true);
+  const fb = h('div', 'fb ' + (ok ? 'ok' : 'no'));
+  fb.append(h('div', 'v', ok ? `Chính xác! +${pts}` : (opts.verdict || 'Chưa đúng rồi')));
+  if (opts.yours) fb.append(h('p', 'yours', opts.yours));
+  if (!opts.hideFormula) {
+    fb.append(h('span', 'label', it.n));
+    fb.append(math(opts.answerTex || full(it)));
+  }
+  if (it.e) fb.append(h('p', 'note', it.e));
+  const nx = h('button', 'btn small', S.i + 1 >= S.queue.length ? 'Xem kết quả' : 'Câu tiếp theo');
+  nx.onclick = () => nextQ();
+  const row = h('div', 'row'); row.append(nx, h('span', 'hint', 'hoặc nhấn Enter'));
+  fb.append(row);
+  card.append(fb);
+  typeset(fb);
+  S.onEnter = () => nextQ();
+  nx.focus({ preventScroll: true });
+}
+
+function optionButtons(card, contents, correctIdx, it, isMath, cls = '') {
+  const wrap = h('div', 'opts ' + cls);
+  const btns = contents.map((c, i) => {
+    const b = h('button', 'opt' + (isMath ? '' : ' text'));
+    b.append(h('span', 'k', String(i + 1)));
+    if (isMath) b.append(math(c)); else b.append(h('span', null, c));
+    b.onclick = () => {
+      const ok = i === correctIdx;
+      b.classList.add(ok ? 'right' : 'wrong'); btns[correctIdx].classList.add('right');
+      resolve(it, ok, card);
+    };
+    wrap.append(b); return b;
+  });
+  card.append(wrap);
+  S.keys = btns;
+}
+
+const RENDER = {
+  mcq(it, card) {
+    prompt(card, 'Công thức nào đúng cho ', it.n, '?');
+    const opts = shuffle([full(it), ...pickWrongs(it, 3)]);
+    optionButtons(card, opts, opts.indexOf(full(it)), it, true);
+  },
+  name(it, card) {
+    prompt(card, 'Công thức dưới đây là gì?');
+    stage(card, it.L ? BLANK + ' = ' + rhs(it) : rhs(it));
+    const same = shuffle((byCh[it.c] || []).filter(x => x !== it && x.n !== it.n));
+    const others = [...same, ...shuffle(F.filter(x => x.c !== it.c))].slice(0, 3);
+    const names = shuffle([it.n, ...others.map(x => x.n)]);
+    optionButtons(card, names, names.indexOf(it.n), it, false, 'grid2');
+  },
+  cloze(it, card) {
+    const k = Math.floor(Math.random() * it.toks.length);
+    prompt(card, 'Chọn phần còn thiếu trong ', it.n, '.');
+    stage(card, full(it, (kk, p) => kk === k ? BLANK : p));
+    const opts = shuffle([it.toks[k], ...tokDistractors(it, k, 3)]);
+    const ans = full(it, (kk, p) => kk === k ? R`\class{ok}{${p}}` : p);
+    const wrap = h('div', 'opts grid2');
+    const btns = opts.map((t, i) => {
+      const b = h('button', 'opt'); b.append(h('span', 'k', String(i + 1)), math(t));
+      b.onclick = () => {
+        const ok = t === it.toks[k];
+        b.classList.add(ok ? 'right' : 'wrong'); btns[opts.indexOf(it.toks[k])].classList.add('right');
+        resolve(it, ok, card, { answerTex: ans });
+      };
+      wrap.append(b); return b;
+    });
+    card.append(wrap); S.keys = btns;
+  },
+  type(it, card) {
+    const ks = it.toks.map((t, i) => i).filter(i => typeable(it.toks[i]));
+    const k = pick(ks), tok = it.toks[k];
+    prompt(card, 'Gõ phần còn thiếu trong ', it.n, '.');
+    stage(card, full(it, (kk, p) => kk === k ? BLANK : p));
+    const row = h('div', 'row');
+    const inp = h('input', 'inp'); inp.id = 'typed'; inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = 'Gõ đáp án…';
+    inp.setAttribute('autocapitalize', 'off'); inp.spellcheck = false;
+    const ok = h('button', 'btn small act', 'Kiểm tra');
+    const skip = h('button', 'btn small ghost act', 'Không nhớ');
+    row.append(inp, ok, skip); card.append(row);
+    card.append(h('p', 'hint', 'Gõ không dấu cũng được. Bỏ qua khoảng trắng, chỉ số dưới (_) và mũ (^).'));
+    const ans = full(it, (kk, p) => kk === k ? R`\class{ok}{${p}}` : p);
+    const check = () => {
+      const v = inp.value.trim(); if (!v) { inp.focus(); return; }
+      const good = norm(v) === norm(plain(tok));
+      resolve(it, good, card, { answerTex: ans, yours: good ? null : `Bạn gõ: “${v}” · Đáp án: “${plain(tok).replace(/[{}]/g, '')}”` });
+    };
+    ok.onclick = check;
+    skip.onclick = () => resolve(it, false, card, { answerTex: ans, verdict: 'Ghi nhớ lại nhé' });
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(); } };
+  },
+  tf(it, card) {
+    const truth = Math.random() < 0.5;
+    const tex = truth ? full(it) : pickWrongs(it, 1)[0];
+    prompt(card, 'Công thức ', it.n, ' dưới đây đúng hay sai?');
+    stage(card, tex);
+    const wrap = h('div', 'tf');
+    const mk = (label, val, n) => {
+      const b = h('button', 'opt', label);
+      b.onclick = () => {
+        const ok = val === truth;
+        b.classList.add(ok ? 'right' : 'wrong');
+        resolve(it, ok, card, { verdict: truth ? 'Sai rồi, công thức này đúng' : 'Sai rồi, công thức này bị đổi', answerTex: full(it) });
+      };
+      wrap.append(b); return b;
+    };
+    S.keys = [mk('Đúng', true), mk('Sai', false)];
+    card.append(wrap);
+  },
+  order(it, card) {
+    let idx = it.toks.map((_, i) => i);
+    if (idx.length > 4) idx = shuffle(idx).slice(0, 4).sort((a, b) => a - b);
+    const slots = idx, filled = [];
+    prompt(card, 'Lắp các mảnh vào đúng vị trí để hoàn thành ', it.n, '.');
+    const st = h('div', 'stage'); card.append(st);
+    const draw = () => {
+      const tex = full(it, (k, p) => {
+        const si = slots.indexOf(k); if (si < 0) return p;
+        if (filled[si] != null) return R`\class{filled}{${bank[filled[si]]}}`;
+        return R`\class{blank}{\boxed{\,{\scriptstyle ${si + 1}}\,}}`;
+      });
+      const m = math(tex); st.replaceChildren(m); typeset(st);
+    };
+    const extra = tokDistractors(it, slots[0], 1).filter(t => !slots.some(s => squash(it.toks[s]) === squash(t)));
+    const bank = shuffle([...slots.map(s => it.toks[s]), ...extra.slice(0, 1)]);
+    const bankEl = h('div', 'bank');
+    const chips = bank.map((t, i) => {
+      const b = h('button', 'tok'); b.append(math(t));
+      b.onclick = () => { if (filled.length >= slots.length) return; filled.push(i); b.disabled = true; draw(); if (filled.length === slots.length) checkB.disabled = false; };
+      bankEl.append(b); return b;
+    });
+    card.append(h('p', 'hint', 'Chạm từng mảnh theo thứ tự ô ① → ②… Mảnh thừa có thể là bẫy.'), bankEl);
+    const row = h('div', 'row');
+    const undo = h('button', 'btn small ghost act', 'Gỡ mảnh cuối');
+    const checkB = h('button', 'btn small act', 'Kiểm tra'); checkB.disabled = true;
+    undo.onclick = () => { const i = filled.pop(); if (i != null) chips[i].disabled = false; checkB.disabled = true; draw(); };
+    checkB.onclick = () => {
+      const put = filled.map(i => squash(bank[i]));
+      const want = slots.map(s => squash(it.toks[s]));
+      let ok = true;
+      const grouped = new Set();
+      it.cm.forEach(g => {
+        const pos = slots.map((s, si) => g.includes(s) ? si : -1).filter(x => x >= 0);
+        pos.forEach(p => grouped.add(p));
+        const a = pos.map(p => put[p]).sort().join('|'), b = pos.map(p => want[p]).sort().join('|');
+        if (a !== b) ok = false;
+      });
+      slots.forEach((_, si) => { if (!grouped.has(si) && put[si] !== want[si]) ok = false; });
+      const yours = full(it, (k, p) => { const si = slots.indexOf(k); return si < 0 ? p : R`\class{${put[si] === want[si] ? 'ok' : 'bad'}}{${bank[filled[si]]}}`; });
+      if (!ok) { st.replaceChildren(math(yours)); typeset(st); }
+      resolve(it, ok, card, { yours: ok ? null : 'Bản bạn lắp ở trên (đỏ là sai vị trí). Công thức đúng:' });
+    };
+    row.append(checkB, undo); card.append(row);
+    draw();
+    S.keys = chips;
+  },
+  match(it, card) {
+    const same = shuffle((byCh[it.c] || []).filter(x => x !== it && squash(rhs(x)) !== squash(rhs(it)) && x.n !== it.n));
+    const pool = [it, ...same, ...shuffle(S.pool.filter(x => x.c !== it.c))];
+    const set = []; for (const x of pool) { if (set.length >= 4) break; if (!set.some(y => y.n === x.n || squash(rhs(y)) === squash(rhs(x)))) set.push(x); }
+    prompt(card, 'Ghép mỗi tên với công thức của nó. Chọn một ô bên trái rồi một ô bên phải.');
+    const box = h('div', 'match'); const L = h('div', 'col'), Rr = h('div', 'col');
+    let sel = null, done = 0, mistakes = new Set();
+    const lefts = shuffle(set).map(x => { const b = h('button', 'opt text', x.n); b.dataset.id = x.id; L.append(b); return b; });
+    const rights = shuffle(set).map(x => { const b = h('button', 'opt'); b.append(math(x.L ? rhs(x) : x.t)); b.dataset.id = x.id; Rr.append(b); return b; });
+    const tryPair = (l, r) => {
+      if (l.dataset.id === r.dataset.id) {
+        [l, r].forEach(b => { b.classList.remove('sel'); b.classList.add('done'); b.disabled = true; });
+        done++;
+        if (done === set.length) {
+          const ok = mistakes.size === 0;
+          set.forEach(x => grade(x, !mistakes.has(x.id)));
+          set.forEach(x => { if (mistakes.has(x.id)) S.missed.set(x.id, x); });
+          resolve(it, ok, card, { skipGrade: true, base: ok ? 150 : 0, hideFormula: true, verdict: `Xong, nhưng ghép nhầm ${mistakes.size} lần` });
+          if (!ok) S.missed.delete(it.id), mistakes.has(it.id) && S.missed.set(it.id, it);
+        }
+      } else {
+        mistakes.add(l.dataset.id);
+        [l, r].forEach(b => { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); });
+        l.classList.remove('sel'); r.classList.remove('sel');
+      }
+      sel = null;
+    };
+    const click = b => {
+      if (b.disabled) return;
+      const isL = lefts.includes(b);
+      if (!sel) { sel = b; b.classList.add('sel'); return; }
+      if (sel === b) { b.classList.remove('sel'); sel = null; return; }
+      const selL = lefts.includes(sel);
+      if (selL === isL) { sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+      tryPair(isL ? b : sel, isL ? sel : b);
+    };
+    [...lefts, ...rights].forEach(b => b.onclick = () => click(b));
+    box.append(L, Rr); card.append(box);
+  },
+  flash(it, card) {
+    prompt(card, 'Nhẩm lại trong đầu (hoặc viết ra giấy) công thức ', it.n, ', rồi lật thẻ để so.');
+    const f = h('div', 'flip stage');
+    const back = h('div'); back.hidden = true; back.append(math(full(it)));
+    const flipB = h('button', 'btn small', 'Lật thẻ');
+    f.append(back, flipB); card.append(f);
+    const row = h('div', 'tf'); row.hidden = true;
+    const no = h('button', 'opt', 'Chưa nhớ'), yes = h('button', 'opt', 'Nhớ đúng');
+    no.onclick = () => { no.classList.add('wrong'); resolve(it, false, card, { verdict: 'Không sao, nó sẽ quay lại sớm', hideFormula: true }); };
+    yes.onclick = () => { yes.classList.add('right'); resolve(it, true, card, { base: 60, noSpeed: true, hideFormula: true }); };
+    row.append(no, yes); card.append(row);
+    flipB.onclick = () => { back.hidden = false; flipB.hidden = true; row.hidden = false; if (it.e) f.append(h('p', 'hint', it.e)); S.keys = [no, yes]; no.focus({ preventScroll: true }); };
+    S.onEnter = () => { if (!flipB.hidden) flipB.click(); };
+  },
+};
+
+/* ============ KẾT THÚC ============ */
+function finish() {
+  if (!S) return show('home');
+  const n = Math.min(S.i + (S.answered ? 1 : 0), S.queue.length);
+  const acc = n ? Math.round(S.correct / n * 100) : 0;
+  const newBest = S.score > store.best;
+  if (newBest) store.best = S.score;
+  store.sessions++; save();
+  const end = $('end'); end.replaceChildren();
+  const top = h('div', 'result');
+  top.append(h('span', 'label', newBest && S.score ? 'Kỷ lục mới' : 'Kết thúc lượt'));
+  top.append(h('h1', null, acc >= 90 ? 'Quá đỉnh, gần như thuộc hết!' : acc >= 70 ? 'Ổn rồi, ôn thêm vài công thức nữa.' : acc >= 40 ? 'Đang lên tay, làm thêm lượt nữa nhé.' : 'Khởi động thôi, lượt sau sẽ khá hơn.'));
+  const k = h('div', 'kpis');
+  [[S.score.toLocaleString('vi-VN'), 'điểm'], [acc + '%', `đúng (${S.correct}/${n})`], ['×' + S.bestStreak, 'chuỗi dài nhất'], [Math.round((Date.now() - S.t0) / 60000) + "'", 'thời gian']].forEach(([v, l]) => {
+    const d = h('div', 'kpi'); d.append(h('b', null, v), h('span', null, l)); k.append(d);
+  });
+  top.append(k);
+  const act = h('div', 'actions');
+  const again = h('button', 'btn', 'Lượt mới'); again.onclick = () => startSession(poolItems(), prefs.n);
+  act.append(again);
+  const missed = [...S.missed.values()];
+  if (missed.length) {
+    const re = h('button', 'btn ghost', `Ôn lại ${missed.length} công thức vừa sai`);
+    re.onclick = () => startSession(missed, Math.min(20, Math.max(6, missed.length * 2)));
+    act.append(re);
+  }
+  const home = h('button', 'btn ghost', 'Về trang chính'); home.onclick = () => show('home');
+  act.append(home);
+  top.append(act);
+  end.append(top);
+  if (missed.length) {
+    const blk = h('div', 'block'); blk.append(h('span', 'label', 'Công thức cần nhớ lại'));
+    const list = h('div', 'miss');
+    missed.forEach(it => {
+      const d = h('div', 'mi'); d.append(h('h3', null, it.n + ' · ' + CHMAP[it.c][1]), math(full(it)));
+      if (it.e) d.append(h('p', null, it.e));
+      list.append(d);
+    });
+    blk.append(list); end.append(blk);
+  }
+  S = null;
+  show('end'); typeset(end);
+}
+
+/* ============ SỔ CÔNG THỨC ============ */
+let bookBuilt = false;
+function buildBook() {
+  if (bookBuilt) return; bookBuilt = true;
+  const list = $('bookList');
+  CHAPTERS.forEach(([id, short, name]) => {
+    const sec = h('section', 'chap'); sec.dataset.ch = id;
+    const hh = h('h2'); hh.append(h('span', null, short), name); sec.append(hh);
+    (byCh[id] || []).forEach(it => {
+      const row = h('div', 'fi'); row.dataset.q = norm(it.n + ' ' + it.e + ' ' + short);
+      const n = h('div', 'n', it.n); if (it.e) n.append(h('small', null, it.e));
+      row.append(n, math(full(it))); sec.append(row);
+    });
+    list.append(sec);
+  });
+  list.append(Object.assign(h('p', 'empty', 'Không tìm thấy công thức nào khớp.'), { hidden: true, id: 'noHit' }));
+  typeset(list);
+}
+$('search').oninput = e => {
+  const q = norm(e.target.value); let hits = 0;
+  document.querySelectorAll('#bookList .chap').forEach(sec => {
+    let any = false;
+    sec.querySelectorAll('.fi').forEach(r => { const m = !q || r.dataset.q.includes(q); r.hidden = !m; if (m) { any = true; hits++; } });
+    sec.hidden = !any;
+  });
+  $('noHit').hidden = hits > 0;
+};
+
+/* ============ ĐIỀU HƯỚNG ============ */
+function show(view) {
+  ['home', 'play', 'end', 'book'].forEach(v => $(v).hidden = v !== view);
+  $('tab-play').setAttribute('aria-selected', view !== 'book');
+  $('tab-book').setAttribute('aria-selected', view === 'book');
+  if (view === 'home') renderHome();
+  if (view === 'book') buildBook();
+  window.scrollTo({ top: 0 });
+}
+$('tab-play').onclick = () => show(S ? 'play' : 'home');
+$('tab-book').onclick = () => show('book');
+
+document.addEventListener('keydown', e => {
+  if (!S || $('play').hidden) return;
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'Enter' && S.onEnter) { e.preventDefault(); S.onEnter(); return; }
+  if (!S.answered && S.keys && /^[1-9]$/.test(e.key)) {
+    const b = S.keys[+e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  }
+});
+
+renderHome();
+</script>
